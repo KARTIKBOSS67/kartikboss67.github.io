@@ -83,6 +83,38 @@
     @media(max-width:560px){.shell{width:calc(100% - 26px)}header{height:68px}.brand{font-size:14px}.top-note{font-size:11px}.hero{margin:35px auto 52px;padding:30px 24px 32px;border-radius:24px}.hero-logo{width:78px;height:78px;border-radius:24px}.hero-xbox-mark{width:58px;height:58px}.section{margin-bottom:55px}.section-head{gap:14px}.games-track{grid-auto-columns:84%}.catalog-link{font-size:12px}.carousel-controls button{width:35px;height:35px}.benefit{padding:17px}}
     @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-halo{display:none}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+    :root {
+      --surface: #111d2b;
+      --art-tint: #90deff;
+      --accent: color-mix(in srgb, var(--ink) 62%, var(--art-tint));
+      --glass: color-mix(in srgb, var(--surface) 88%, transparent);
+      --ink: #f7fbff;
+      --muted: #d5e0eb;
+    }
+    :root[data-art-tone="light"] {
+      --surface: #f3f7fc;
+      --ink: #142132;
+      --muted: #30445b;
+    }
+    .hero {
+      background: radial-gradient(ellipse at 12% 0%, color-mix(in srgb, var(--art-tint) 23%, transparent), transparent 65%), var(--glass);
+      color: var(--ink);
+    }
+    .hero:before { opacity: .22; }
+    .hero-logo { background: #17252d; }
+    .eyebrow, .section-kicker { color: var(--accent); }
+    .intro, .handle, .top-note, .game-copy p, footer { color: var(--muted); }
+    .game-row-title h3, .official-links a { color: var(--ink); }
+    .game-copy, .benefit, .section-head, .game-row-title h3,
+    .official-links a, header, footer { background: var(--glass); }
+    header, .section-head, footer { border-radius: 16px; padding-inline: 16px; }
+    .section-head { padding-block: 12px; }
+    .game-row-title h3, .official-links a { padding: 3px 9px; border-radius: 8px; }
+    .carousel-controls button { border-color: currentColor; }
+    .hero .cta { background: #09608c; color: #fff; }
+    .hero .cta:hover { background: #074f74; }
+    :root[data-art-tone="light"] :focus-visible { outline-color: #172d48; }
   </style>
 </head>
 <body>
@@ -142,13 +174,88 @@
   <script>
     (()=>{
       const root=document.documentElement, tracks=[...document.querySelectorAll('.games-track')], cards=[...document.querySelectorAll('.game-card')], halo=document.querySelector('.cursor-halo'), backdrop=document.querySelector('.game-backdrop'), backdropImages=[...document.querySelectorAll('.game-backdrop img')];
-      let activeBackdrop=0,resetTimer,hoveredCard=null;
-      const defaultCard=cards.find(card=>card.querySelector('h4')?.textContent.trim()==='Forza Horizon 6');
-      const resetAmbient=()=>{clearTimeout(resetTimer);resetTimer=setTimeout(()=>{if(document.querySelector('.game-card:hover')||document.activeElement?.closest?.('.game-card'))return;if(defaultCard){setGameBackdrop(defaultCard);return}backdrop.classList.remove('visible');backdropImages.forEach(image=>image.classList.remove('is-active'));root.style.setProperty('--game-glow','rgba(37,79,84,.2)')},140)};
-      const setGameBackdrop=card=>{clearTimeout(resetTimer);const cover=card.querySelector('.poster img'),src=cover&&(cover.currentSrc||cover.src);if(!src)return;root.style.setProperty('--game-glow',card.dataset.glow||'rgba(37,79,84,.2)');backdrop.classList.add('visible');if(backdropImages[activeBackdrop].src===src){backdropImages[activeBackdrop].classList.add('is-active');return}const nextIndex=1-activeBackdrop,next=backdropImages[nextIndex];let activated=false;const activate=()=>{if(activated)return;activated=true;next.classList.add('is-active');backdropImages[activeBackdrop].classList.remove('is-active');activeBackdrop=nextIndex};next.onload=activate;next.onerror=()=>{};next.src=src;if(next.complete&&next.naturalWidth)activate()};
-      cards.forEach(card=>{card.addEventListener('pointerenter',()=>{hoveredCard=card;setGameBackdrop(card)});card.addEventListener('focus',()=>setGameBackdrop(card));card.addEventListener('pointerleave',resetAmbient);card.addEventListener('blur',event=>{if(!event.relatedTarget?.closest?.('.game-card'))resetAmbient()})});
-      document.addEventListener('pointermove',event=>{if(event.pointerType!=='mouse'&&event.pointerType!=='pen')return;const card=event.target.closest?.('.game-card');if(card){if(card!==hoveredCard){hoveredCard=card;setGameBackdrop(card)}}else if(hoveredCard){hoveredCard=null;if(!document.activeElement?.closest?.('.game-card'))resetAmbient()}},{passive:true});
-      if(defaultCard)setGameBackdrop(defaultCard);
+      let activeBackdrop = -1;
+      let request = 0;
+      let resetTimer;
+      let hoveredCard = null;
+      let defaultIndex = Math.floor(Math.random() * cards.length);
+      let defaultCard = cards[defaultIndex];
+      const lightCovers = new Set([
+        'Forza Horizon 5', 'Forza Horizon 6', 'Microsoft Flight Simulator 2024',
+        'Palworld', 'Assassin’s Creed Valhalla', 'Assassin’s Creed Odyssey',
+        'Far Cry 5', 'Battlefield 6', 'It Takes Two', 'F1 25',
+        'The Sims 4', 'Hela: of Mice & Magic', 'FreeStyle Football 2'
+      ]);
+
+      function setGameBackdrop(card, remaining = cards.length) {
+        clearTimeout(resetTimer);
+        const cover = card?.querySelector('.poster img');
+        const src = cover?.currentSrc || cover?.src;
+        if (!src) return;
+        const currentRequest = ++request;
+        const applyTheme = () => {
+          const title = card.querySelector('h4').textContent.trim();
+          root.dataset.artTone = lightCovers.has(title) ? 'light' : 'dark';
+          const glow = card.dataset.glow;
+          if (glow) {
+            root.style.setProperty('--game-glow', glow);
+            root.style.setProperty('--art-tint', glow.replace(/,\s*[.\d]+\)$/, ', 1)'));
+          }
+        };
+        if (backdropImages[activeBackdrop]?.src === src) {
+          applyTheme();
+          return;
+        }
+        const nextIndex = activeBackdrop === 0 ? 1 : 0;
+        const next = backdropImages[nextIndex];
+        const activate = () => {
+          if (currentRequest !== request || activeBackdrop === nextIndex) return;
+          backdropImages[activeBackdrop]?.classList.remove('is-active');
+          next.classList.add('is-active');
+          activeBackdrop = nextIndex;
+          backdrop.classList.add('visible');
+          applyTheme();
+        };
+        next.onload = activate;
+        next.onerror = () => {
+          if (currentRequest !== request || card !== defaultCard || remaining <= 1) return;
+          defaultIndex = (defaultIndex + 1) % cards.length;
+          defaultCard = cards[defaultIndex];
+          setGameBackdrop(defaultCard, remaining - 1);
+        };
+        next.src = src;
+        if (next.complete && next.naturalWidth) activate();
+      }
+
+      function resetAmbient() {
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          const card = document.querySelector('.game-card:hover') || document.querySelector('.game-card:focus-visible');
+          setGameBackdrop(card || defaultCard);
+        }, 140);
+      }
+
+      function trackHover(event) {
+        if (event.pointerType === 'touch') return;
+        const card = event.target.closest?.('.game-card') || null;
+        if (card === hoveredCard) return;
+        hoveredCard = card;
+        if (card) setGameBackdrop(card);
+        else resetAmbient();
+      }
+
+      document.addEventListener('pointerover', trackHover, { passive: true });
+      document.addEventListener('pointermove', trackHover, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => {
+        hoveredCard = null;
+        resetAmbient();
+      });
+      cards.forEach(card => {
+        card.addEventListener('focus', () => setGameBackdrop(card));
+        card.addEventListener('blur', resetAmbient);
+        card.addEventListener('click', () => setGameBackdrop(card));
+      });
+      setGameBackdrop(defaultCard);
       document.querySelector('.slide-prev').addEventListener('click',()=>tracks.forEach(track=>track.scrollBy({left:-track.clientWidth*.8,behavior:'smooth'})));
       document.querySelector('.slide-next').addEventListener('click',()=>tracks.forEach(track=>track.scrollBy({left:track.clientWidth*.8,behavior:'smooth'})));
       if(!halo||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
