@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://craft07.me/sitemap.xml
