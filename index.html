@@ -22,7 +22,12 @@
     html{min-width:320px;min-height:100%;background:#09131b;scroll-behavior:smooth}
     body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 54% 31%,var(--game-glow),transparent 58%),radial-gradient(ellipse at 8% 8%,rgba(132,205,222,.1),transparent 38%),linear-gradient(145deg,#08121a,#101c24 58%,#09131a);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;transition:--game-glow .9s ease}
     a{color:inherit}
-    .shell{width:min(1040px,calc(100% - 40px));margin:auto}
+    .game-backdrop{position:fixed;inset:-4%;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .55s ease}
+    .game-backdrop.visible{opacity:1}
+    .game-backdrop img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(34px) saturate(1.22) brightness(.46);opacity:0;transform:scale(1.08);transition:opacity .75s ease,transform 1.5s cubic-bezier(.2,.7,.1,1)}
+    .game-backdrop img.is-active{opacity:.62;transform:scale(1.18)}
+    .game-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,15,.42),rgba(5,12,17,.7)),radial-gradient(ellipse at 50% 42%,transparent 4%,rgba(5,12,17,.18) 78%)}
+    .shell{position:relative;z-index:1;width:min(1040px,calc(100% - 40px));margin:auto}
     header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(235,247,246,.12)}
     .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:15px;font-weight:650;letter-spacing:-.015em}
     .top-note{color:#aab6b8;font-size:13px}
@@ -81,6 +86,7 @@
   </style>
 </head>
 <body>
+  <div class="game-backdrop" aria-hidden="true"><img alt=""><img alt=""></div>
   <div class="cursor-halo" aria-hidden="true"></div>
   <div class="shell">
     <header>
@@ -135,9 +141,11 @@
   </div>
   <script>
     (()=>{
-      const root=document.documentElement, tracks=[...document.querySelectorAll('.games-track')], cards=[...document.querySelectorAll('.game-card')], halo=document.querySelector('.cursor-halo');
-      const resetGlow=()=>root.style.setProperty('--game-glow','rgba(37,79,84,.2)');
-      cards.forEach(card=>{const setGlow=()=>root.style.setProperty('--game-glow',card.dataset.glow);card.addEventListener('pointerenter',setGlow);card.addEventListener('focus',setGlow);card.addEventListener('pointerleave',resetGlow);card.addEventListener('blur',resetGlow)});
+      const root=document.documentElement, tracks=[...document.querySelectorAll('.games-track')], cards=[...document.querySelectorAll('.game-card')], halo=document.querySelector('.cursor-halo'), backdrop=document.querySelector('.game-backdrop'), backdropImages=[...document.querySelectorAll('.game-backdrop img')];
+      let activeBackdrop=0,resetTimer;
+      const resetAmbient=()=>{clearTimeout(resetTimer);resetTimer=setTimeout(()=>{backdrop.classList.remove('visible');backdropImages.forEach(image=>image.classList.remove('is-active'));root.style.setProperty('--game-glow','rgba(37,79,84,.2)')},140)};
+      const setGameBackdrop=card=>{clearTimeout(resetTimer);const cover=card.querySelector('.poster img'),src=cover&&(cover.currentSrc||cover.src);if(!src)return;root.style.setProperty('--game-glow',card.dataset.glow||'rgba(37,79,84,.2)');backdrop.classList.add('visible');if(backdropImages[activeBackdrop].src===src)return;const nextIndex=1-activeBackdrop,next=backdropImages[nextIndex];const activate=()=>{next.classList.add('is-active');backdropImages[activeBackdrop].classList.remove('is-active');activeBackdrop=nextIndex};next.onload=activate;next.onerror=()=>{};next.src=src;if(next.complete&&next.naturalWidth)activate()};
+      cards.forEach(card=>{card.addEventListener('pointerenter',()=>setGameBackdrop(card));card.addEventListener('focus',()=>setGameBackdrop(card));card.addEventListener('pointerleave',resetAmbient);card.addEventListener('blur',event=>{if(!event.relatedTarget?.closest?.('.game-card'))resetAmbient()})});
       document.querySelector('.slide-prev').addEventListener('click',()=>tracks.forEach(track=>track.scrollBy({left:-track.clientWidth*.8,behavior:'smooth'})));
       document.querySelector('.slide-next').addEventListener('click',()=>tracks.forEach(track=>track.scrollBy({left:track.clientWidth*.8,behavior:'smooth'})));
       if(!halo||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
