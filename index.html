@@ -24,9 +24,9 @@
     a{color:inherit}
     .game-backdrop{position:fixed;inset:-4%;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .55s ease}
     .game-backdrop.visible{opacity:1}
-    .game-backdrop img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(34px) saturate(1.22) brightness(.46);opacity:0;transform:scale(1.08);transition:opacity .75s ease,transform 1.5s cubic-bezier(.2,.7,.1,1)}
-    .game-backdrop img.is-active{opacity:.62;transform:scale(1.18)}
-    .game-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,15,.42),rgba(5,12,17,.7)),radial-gradient(ellipse at 50% 42%,transparent 4%,rgba(5,12,17,.18) 78%)}
+    .game-backdrop img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(30px) saturate(1.2) brightness(.85);opacity:0;transform:scale(1.08);transition:opacity .75s ease,transform 1.5s cubic-bezier(.2,.7,.1,1)}
+    .game-backdrop img.is-active{opacity:.4;transform:scale(1.18)}
+    .game-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,15,.1),rgba(5,12,17,.24)),radial-gradient(ellipse at 50% 42%,transparent 4%,rgba(5,12,17,.08) 78%)}
     .shell{position:relative;z-index:1;width:min(1040px,calc(100% - 40px));margin:auto}
     header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(235,247,246,.12)}
     .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:15px;font-weight:650;letter-spacing:-.015em}
