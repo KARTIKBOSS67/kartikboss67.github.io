@@ -108,7 +108,19 @@
     .game-row-title h3, .official-links a { color: var(--ink); }
     .game-copy, .benefit, .section-head, .game-row-title h3,
     .official-links a, header, footer { background: var(--glass); }
-    header, .section-head, footer { border-radius: 16px; padding-inline: 16px; }
+    .section-head, footer { border-radius: 16px; padding-inline: 16px; }
+    .top-bar { position: relative; z-index: 1; }
+    .top-bar-inner {
+      width: min(1040px, calc(100% - 40px));
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .top-bar-inner { width: calc(100% - 26px); }
+    }
     .section-head { padding-block: 12px; }
     .game-row-title h3, .official-links a { padding: 3px 9px; border-radius: 8px; }
     .carousel-controls button { border-color: currentColor; }
@@ -135,11 +147,13 @@
 <body>
   <div class="game-backdrop" aria-hidden="true"><img alt=""><img alt=""></div>
   <div class="cursor-halo" aria-hidden="true"></div>
-  <div class="shell">
-    <header>
+  <header class="top-bar">
+    <div class="top-bar-inner">
       <a class="brand" href="/" aria-label="Game Pass Updates home"><span>Game Pass Updates</span></a>
       <span class="top-note">Independent Telegram channel</span>
-    </header>
+    </div>
+  </header>
+  <div class="shell">
 
     <main>
       <section class="section" aria-labelledby="games-title">
