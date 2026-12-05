@@ -24,9 +24,9 @@
     a{color:inherit}
     .game-backdrop{position:fixed;inset:-4%;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .55s ease}
     .game-backdrop.visible{opacity:1}
-    .game-backdrop img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(30px) saturate(1.2) brightness(.85);opacity:0;transform:scale(1.08);transition:opacity .75s ease,transform 1.5s cubic-bezier(.2,.7,.1,1)}
-    .game-backdrop img.is-active{opacity:.4;transform:scale(1.18)}
-    .game-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,15,.1),rgba(5,12,17,.24)),radial-gradient(ellipse at 50% 42%,transparent 4%,rgba(5,12,17,.08) 78%)}
+    .game-backdrop img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(24px) saturate(1.55) brightness(1.05);opacity:0;transform:scale(1.08);transition:opacity .75s ease,transform 1.5s cubic-bezier(.2,.7,.1,1)}
+    .game-backdrop img.is-active{opacity:.65;transform:scale(1.18)}
+    .game-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,15,.02),rgba(5,12,17,.08)),radial-gradient(ellipse at 50% 42%,transparent 4%,rgba(5,12,17,.01) 78%)}
     .shell{position:relative;z-index:1;width:min(1040px,calc(100% - 40px));margin:auto}
     header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(235,247,246,.12)}
     .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:15px;font-weight:650;letter-spacing:-.015em}
@@ -144,7 +144,7 @@
       const root=document.documentElement, tracks=[...document.querySelectorAll('.games-track')], cards=[...document.querySelectorAll('.game-card')], halo=document.querySelector('.cursor-halo'), backdrop=document.querySelector('.game-backdrop'), backdropImages=[...document.querySelectorAll('.game-backdrop img')];
       let activeBackdrop=0,resetTimer;
       const resetAmbient=()=>{clearTimeout(resetTimer);resetTimer=setTimeout(()=>{backdrop.classList.remove('visible');backdropImages.forEach(image=>image.classList.remove('is-active'));root.style.setProperty('--game-glow','rgba(37,79,84,.2)')},140)};
-      const setGameBackdrop=card=>{clearTimeout(resetTimer);const cover=card.querySelector('.poster img'),src=cover&&(cover.currentSrc||cover.src);if(!src)return;root.style.setProperty('--game-glow',card.dataset.glow||'rgba(37,79,84,.2)');backdrop.classList.add('visible');if(backdropImages[activeBackdrop].src===src)return;const nextIndex=1-activeBackdrop,next=backdropImages[nextIndex];const activate=()=>{next.classList.add('is-active');backdropImages[activeBackdrop].classList.remove('is-active');activeBackdrop=nextIndex};next.onload=activate;next.onerror=()=>{};next.src=src;if(next.complete&&next.naturalWidth)activate()};
+      const setGameBackdrop=card=>{clearTimeout(resetTimer);const cover=card.querySelector('.poster img'),src=cover&&(cover.currentSrc||cover.src);if(!src)return;root.style.setProperty('--game-glow',card.dataset.glow||'rgba(37,79,84,.2)');backdrop.classList.add('visible');if(backdropImages[activeBackdrop].src===src){backdropImages[activeBackdrop].classList.add('is-active');return}const nextIndex=1-activeBackdrop,next=backdropImages[nextIndex];const activate=()=>{next.classList.add('is-active');backdropImages[activeBackdrop].classList.remove('is-active');activeBackdrop=nextIndex};next.onload=activate;next.onerror=()=>{};next.src=src;if(next.complete&&next.naturalWidth)activate()};
       cards.forEach(card=>{card.addEventListener('pointerenter',()=>setGameBackdrop(card));card.addEventListener('focus',()=>setGameBackdrop(card));card.addEventListener('pointerleave',resetAmbient);card.addEventListener('blur',event=>{if(!event.relatedTarget?.closest?.('.game-card'))resetAmbient()})});
       document.querySelector('.slide-prev').addEventListener('click',()=>tracks.forEach(track=>track.scrollBy({left:-track.clientWidth*.8,behavior:'smooth'})));
       document.querySelector('.slide-next').addEventListener('click',()=>tracks.forEach(track=>track.scrollBy({left:track.clientWidth*.8,behavior:'smooth'})));
