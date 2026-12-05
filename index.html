@@ -49,16 +49,10 @@
     .games-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,calc((100% - 36px)/3));gap:18px;overflow-x:auto;padding:3px 3px 15px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-inline:contain;scrollbar-color:rgba(205,225,226,.35) transparent;scrollbar-width:thin}
     .game-card{min-width:0;scroll-snap-align:start;border:1px solid rgba(235,247,246,.14);border-radius:17px;overflow:hidden;background:rgba(10,22,27,.72);box-shadow:0 14px 32px rgba(0,0,0,.2);transition:transform .32s ease,border-color .32s ease,box-shadow .32s ease}
     .game-card:hover,.game-card:focus-visible{transform:translateY(-5px) scale(1.015);border-color:rgba(235,247,246,.3);box-shadow:0 20px 42px rgba(0,0,0,.32)}
-    .poster{height:158px;display:flex;align-items:end;padding:17px;position:relative;isolation:isolate;overflow:hidden}
-    .poster:before,.poster:after{content:"";position:absolute;z-index:-1;pointer-events:none}
-    .poster:before{inset:0;background:var(--poster-bg);transition:transform .5s ease}
-    .game-card:hover .poster:before,.game-card:focus-visible .poster:before{transform:scale(1.08)}
-    .poster:after{width:180px;height:180px;right:-35px;top:-62px;border:1px solid rgba(255,255,255,.22);border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.035),0 0 0 38px rgba(255,255,255,.025)}
-    .poster-title{max-width:210px;font-size:20px;line-height:1.05;letter-spacing:-.04em;font-weight:760;text-shadow:0 2px 18px rgba(0,0,0,.5)}
-    .poster-outer{--poster-bg:radial-gradient(ellipse at 75% 25%,#d99561 0,transparent 29%),linear-gradient(140deg,#1b2731,#3d382f 55%,#171c20)}
-    .poster-outlast{--poster-bg:radial-gradient(ellipse at 28% 23%,#dfaa57 0,transparent 18%),linear-gradient(145deg,#262029,#5b3435 52%,#13151b)}
-    .poster-hela{--poster-bg:radial-gradient(ellipse at 78% 18%,#e3a04e 0,transparent 20%),linear-gradient(145deg,#244642,#337c69 52%,#142f34)}
-    .poster-football{--poster-bg:radial-gradient(ellipse at 70% 20%,#f4d267 0,transparent 18%),linear-gradient(145deg,#164d4d,#20867a 55%,#142d37)}
+    .poster{height:176px;position:relative;overflow:hidden;background:#101a1c}
+    .poster img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.1,1),filter .4s ease}
+    .poster:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(3,10,13,.42));pointer-events:none}
+    .game-card:hover .poster img,.game-card:focus-visible .poster img{transform:scale(1.065);filter:saturate(1.08)}
     .game-copy{padding:15px 16px 17px}
     .game-copy p{margin:0 0 4px;color:#aebdbd;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
     .game-copy h3{margin:0;font-size:16px;line-height:1.3;font-weight:650;letter-spacing:-.01em}
@@ -106,10 +100,10 @@
           <div class="carousel-controls" aria-label="Game carousel controls"><button type="button" class="slide-prev" aria-label="Scroll to previous games">‹</button><button type="button" class="slide-next" aria-label="Scroll to next games">›</button></div>
         </div>
         <div class="games-track" id="games-track" aria-label="Featured games">
-          <article class="game-card" tabindex="0" data-glow="rgba(201,119,58,.23)"><div class="poster poster-outer"><span class="poster-title">THE OUTER<br>WORLDS 2</span></div><div class="game-copy"><p>Role-playing · Adventure</p><h3>The Outer Worlds 2</h3></div></article>
-          <article class="game-card" tabindex="0" data-glow="rgba(166,66,68,.24)"><div class="poster poster-outlast"><span class="poster-title">THE OUTLAST<br>TRIALS</span></div><div class="game-copy"><p>Horror · Co-op</p><h3>The Outlast Trials</h3></div></article>
-          <article class="game-card" tabindex="0" data-glow="rgba(56,150,120,.24)"><div class="poster poster-hela"><span class="poster-title">HELA<br>OF MICE &amp; MAGIC</span></div><div class="game-copy"><p>Adventure · Co-op</p><h3>Hela: of Mice &amp; Magic</h3></div></article>
-          <article class="game-card" tabindex="0" data-glow="rgba(45,157,139,.25)"><div class="poster poster-football"><span class="poster-title">FREESTYLE<br>FOOTBALL 2</span></div><div class="game-copy"><p>Sports · Multiplayer</p><h3>FreeStyle Football 2</h3></div></article>
+          <article class="game-card" tabindex="0" data-glow="rgba(201,119,58,.23)"><div class="poster"><img src="https://store-images.s-microsoft.com/image/apps.1745.14086924108488409.fad105ac-c62f-4c33-b793-e5cc36df9afe.53df5beb-d9da-4b64-8cb8-2af92e231f5a?h=270&q=90&w=480" alt="The Outer Worlds 2 official cover art" loading="lazy" decoding="async" width="480" height="270"></div><div class="game-copy"><p>Role-playing · Adventure</p><h3>The Outer Worlds 2</h3></div></article>
+          <article class="game-card" tabindex="0" data-glow="rgba(166,66,68,.24)"><div class="poster"><img src="https://store-images.s-microsoft.com/image/apps.34155.13759164993259851.afe3e81c-3f73-456d-8531-4dcf681989bc.12cd3da4-8928-4173-ac7d-38b01160ac41?h=270&q=90&w=480" alt="The Outlast Trials official cover art" loading="lazy" decoding="async" width="480" height="270"></div><div class="game-copy"><p>Horror · Co-op</p><h3>The Outlast Trials</h3></div></article>
+          <article class="game-card" tabindex="0" data-glow="rgba(56,150,120,.24)"><div class="poster"><img src="https://store-images.s-microsoft.com/image/apps.58119.13695455777746470.b5065f12-4f24-419f-8748-b2862b4eb30c.b44a651e-a39f-4412-aea4-742fee2f2264?h=270&q=90&w=480" alt="Hela: of Mice & Magic official cover art" loading="lazy" decoding="async" width="480" height="270"></div><div class="game-copy"><p>Adventure · Co-op</p><h3>Hela: of Mice &amp; Magic</h3></div></article>
+          <article class="game-card" tabindex="0" data-glow="rgba(45,157,139,.25)"><div class="poster"><img src="https://store-images.s-microsoft.com/image/apps.8290.13716374112172288.606f83a3-2215-4208-9cfd-633b290839ea.dd93d157-8915-4baf-a2d3-e51ddd0eb706?h=270&q=90&w=480" alt="FreeStyle Football 2 official cover art" loading="lazy" decoding="async" width="480" height="270"></div><div class="game-copy"><p>Sports · Multiplayer</p><h3>FreeStyle Football 2</h3></div></article>
         </div>
         <p class="availability">Catalogues change, and availability depends on region, plan and platform. Check Xbox’s official catalogue before subscribing or downloading.</p>
         <div class="official-links"><a href="https://www.xbox.com/en-in/xbox-game-pass/games" target="_blank" rel="noopener noreferrer">Browse Xbox’s current game catalogue ↗</a></div>
